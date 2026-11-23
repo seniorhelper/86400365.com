@@ -1,0 +1,11 @@
+# 86400365
+
+> 86400365.com is a free web app built around one fact: every day has 86,400 seconds. It shows a live countdown of the seconds left today (resetting at local midnight), a 3-goal daily planner called "Own My Day," a streak counter, and a full-year calendar showing days gone, today, and days ahead. It works offline and installs as an app on phones and desktops. Goals are stored only on the user's device.
+
+## Key facts
+- Seconds in a day: 86,400 (82,800 or 90,000 on daylight-saving change days)
+- Seconds in a 365-day year: 31,536,000; leap year: 31,622,400
+- Seconds in a week: 604,800
+
+## Pages
+- [Home: countdown, Own My Day goals, year calendar](https://www.86400365.com/)

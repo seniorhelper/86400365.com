@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>86,400 Seconds Left Today | Daily Countdown, Goals &amp; Year Calendar | 86400365</title>
+<meta name="description" content="Every day starts with 86,400 seconds. Watch today's countdown, set the 3 goals that matter, and see your whole year at a glance. Free, works offline, installs like an app.">
+<link rel="canonical" href="https://www.86400365.com/">
+<meta name="theme-color" content="#ff8a5c">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="86400">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.86400365.com/">
+<meta property="og:title" content="86,400 seconds. Make today count.">
+<meta property="og:description" content="A live daily countdown, your 3 goals for today, and the whole year on one screen.">
+<meta property="og:image" content="https://www.86400365.com/icons/icon-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"86400365","url":"https://www.86400365.com/","applicationCategory":"ProductivityApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A live countdown of the seconds left in your day, a 3-goal daily planner and a full-year calendar. Works offline and installs as an app."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How many seconds are in a day?","acceptedAnswer":{"@type":"Answer","text":"A standard day has 86,400 seconds: 24 hours × 60 minutes × 60 seconds. Days when clocks change for daylight saving time have 82,800 or 90,000 seconds."}},
+{"@type":"Question","name":"How many seconds are in a year?","acceptedAnswer":{"@type":"Answer","text":"A 365-day year has 31,536,000 seconds (86,400 × 365). A leap year has 31,622,400 seconds."}},
+{"@type":"Question","name":"When does the countdown reset?","acceptedAnswer":{"@type":"Answer","text":"At midnight in your own time zone. Each new day starts a fresh 86,400-second count."}}
+]}
+</script>
+<style>
+:root{
+  --ink:#1d1a2b; --ink2:#4a4560; --cream:#fff8f0; --card:#ffffff;
+  --sun:#ffb340; --coral:#ff6f61; --pink:#ff5c8a; --gold:#ffcf4a; --sky:#5aa9ff;
+  --line:#efe2d4;
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+.wrap{position:relative;z-index:1}
+a{color:inherit}
+/* top bar */
+.bar{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:16px 22px;z-index:3}
+.logo{font-weight:900;font-size:20px;letter-spacing:-.02em;color:#fff;text-decoration:none;text-shadow:0 2px 10px rgba(80,20,40,.45)}
+.logo span{color:var(--gold)}
+.bar nav{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 15px/1 var(--font);padding:14px 20px;border-radius:8px;border:2px solid transparent;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-sun{background:linear-gradient(135deg,var(--gold),var(--coral));color:#2a1208;box-shadow:0 8px 24px rgba(255,111,97,.45)}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.75);backdrop-filter:blur(6px)}
+.btn-ghost:hover{background:rgba(255,255,255,.26)}
+.btn-sm{padding:10px 14px;font-size:14px}
+.btn-line{background:#fff;color:var(--ink);border-color:var(--ink)}
+/* hero */
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 18px 140px;color:#fff}
+.kicker{font-weight:800;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#fff;opacity:.95;text-shadow:0 2px 8px rgba(60,10,30,.5)}
+h1{font-weight:900;font-size:clamp(30px,5.2vw,58px);letter-spacing:-.035em;line-height:1.02;margin:10px 0 4px;text-shadow:0 4px 24px rgba(70,10,40,.55)}
+.sub{font-size:clamp(16px,2vw,20px);font-weight:600;text-shadow:0 2px 12px rgba(70,10,40,.6)}
+.clock{margin:22px auto 0;padding:18px 26px 22px;border-radius:18px;background:rgba(40,16,40,.34);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 20px 60px rgba(60,10,40,.35);max-width:100%}
+.secs{font-weight:900;font-variant-numeric:tabular-nums;font-size:clamp(64px,15vw,184px);line-height:.95;letter-spacing:-.04em;background:linear-gradient(180deg,#fff 30%,#ffe2a8);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 22px rgba(255,170,80,.55));white-space:nowrap}
+.secs.tick{animation:tick .35s ease-out}
+@keyframes tick{0%{transform:scale(1.018)}100%{transform:scale(1)}}
+.label{font-weight:800;font-size:13px;letter-spacing:.26em;text-transform:uppercase;margin-top:6px;color:#ffe9c7}
+.hms{display:flex;justify-content:center;gap:14px;margin-top:14px;font-variant-numeric:tabular-nums}
+.hms div{min-width:78px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3)}
+.hms b{display:block;font-size:30px;font-weight:900}
+.hms small{font-size:11px;letter-spacing:.18em;text-transform:uppercase;opacity:.9}
+.daybar{height:8px;border-radius:6px;background:rgba(255,255,255,.22);margin-top:16px;overflow:hidden}
+.daybar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--coral),var(--pink));border-radius:6px;transition:width .9s linear}
+.dayline{font-size:13px;font-weight:600;margin-top:8px;color:#fff3e2}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px}
+.scroll{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:#fff;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;opacity:.9;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,6px)}}
+/* content */
+.panel{background:var(--cream);position:relative;z-index:1}
+.panel::before{content:"";position:absolute;left:0;right:0;top:-80px;height:80px;background:linear-gradient(180deg,rgba(255,248,240,0),var(--cream))}
+section{max-width:1120px;margin:0 auto;padding:56px 20px}
+h2{font-weight:900;font-size:clamp(26px,3.6vw,40px);letter-spacing:-.03em;line-height:1.08}
+.lead{color:var(--ink2);font-size:17px;margin-top:8px;max-width:640px}
+.grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;margin-top:26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 10px 30px rgba(120,60,20,.06)}
+.card h3{font-size:18px;font-weight:800;margin-bottom:4px}
+.muted{color:var(--ink2);font-size:14px}
+.goals{list-style:none;margin-top:14px;display:grid;gap:10px}
+.goal{display:flex;align-items:center;gap:12px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;transition:border-color .2s,background .2s}
+.goal.done{border-color:#ffc56b;background:#fff6e5}
+.goal input[type=checkbox]{appearance:none;-webkit-appearance:none;width:26px;height:26px;flex:none;border:2px solid var(--ink);border-radius:6px;cursor:pointer;display:grid;place-content:center;background:#fff}
+.goal input[type=checkbox]:checked{background:linear-gradient(135deg,var(--gold),var(--coral));border-color:var(--coral)}
+.goal input[type=checkbox]:checked::after{content:"";width:7px;height:13px;border:solid #2a1208;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.goal .num{font-weight:900;color:var(--coral);width:18px}
+.goal input[type=text]{flex:1;min-width:0;border:0;outline:0;font:600 16px var(--font);color:var(--ink);background:transparent;padding:6px 0}
+.goal.done input[type=text]{text-decoration:line-through;color:#8a7f70}
+.daylabel{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.tag{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--coral)}
+.owned{margin-top:14px;font-weight:800;min-height:24px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.stat{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fffdf9}
+.stat b{display:block;font-size:30px;font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+.install{margin-top:16px;padding:16px;border-radius:12px;background:linear-gradient(135deg,#fff1d6,#ffe1e6);border:1px solid #ffd3b0}
+.install p{font-size:14px;color:var(--ink2);margin:6px 0 12px}
+/* year */
+.yearhead{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:12px}
+.yearbar{height:12px;border-radius:8px;background:#f1e4d6;margin-top:18px;overflow:hidden}
+.yearbar i{display:block;height:100%;background:linear-gradient(90deg,var(--sky),var(--gold),var(--coral));width:0;transition:width 1.2s ease}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--ink2);font-weight:600}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.months{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
+.month{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.month h4{font-size:14px;font-weight:800;margin-bottom:8px;display:flex;justify-content:space-between}
+.month h4 small{color:var(--ink2);font-weight:600}
+.dow,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.dow span{font-size:10px;font-weight:700;color:#a09684;text-align:center}
+.d{aspect-ratio:1;border:1px solid #efe2d4;border-radius:5px;font:600 11px var(--font);color:var(--ink);background:#fff;cursor:pointer;position:relative;padding:0}
+.d:hover{outline:2px solid var(--coral)}
+.d.past{background:#f6c9a4;border-color:#f6c9a4;color:#8a5a3a;opacity:.75}
+.d.today{background:linear-gradient(135deg,var(--gold),var(--coral));color:#2a1208;font-weight:900;animation:glow 2s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 4px rgba(255,111,97,.25)}}
+.d.sel{outline:2px solid var(--ink)}
+.d.won::after{content:"";position:absolute;right:2px;top:2px;width:6px;height:6px;border-radius:50%;background:#1aa86b}
+.d.planned::before{content:"";position:absolute;left:2px;top:2px;width:5px;height:5px;border-radius:50%;background:var(--sky)}
+.blank{aspect-ratio:1}
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.fact{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
+.fact b{display:block;font-size:26px;font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.fact span{font-size:13px;color:var(--ink2);font-weight:600}
+.faq{margin-top:22px;display:grid;gap:10px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.faq summary{font-weight:800;cursor:pointer}
+.faq p{color:var(--ink2);margin-top:8px}
+footer{text-align:center;padding:30px 20px 18px;color:var(--ink2);font-size:13px;border-top:1px solid var(--line)}
+.heart{display:flex;justify-content:center;align-items:center;gap:8px;padding:16px 0 22px;font-size:14px;font-weight:700}
+.heart a{color:var(--ink);text-decoration:none}
+.heart a:hover{text-decoration:underline}
+.heart .h{display:inline-block;color:#e8173a;font-size:18px;animation:beat 1.2s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.18)}}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px;font-weight:700;z-index:60;transition:transform .3s,opacity .3s;opacity:0;visibility:hidden}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}.months{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){
+  .bar{padding:12px 14px}.bar nav .btn-ghost{display:none}
+  .hero{padding:76px 12px 110px}
+  .clock{padding:14px 14px 18px;width:100%}
+  .hms{gap:8px}.hms div{min-width:0;flex:1}.hms b{font-size:24px}
+  .cta .btn{flex:1 1 100%}
+  .months{grid-template-columns:1fr 1fr;gap:10px}
+  .month{padding:8px}
+  .d{font-size:9px;border-radius:4px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="wrap">
+  <header class="bar">
+    <a class="logo" href="/">86400<span>365</span></a>
+    <nav>
+      <a class="btn btn-ghost btn-sm" href="#year">Year</a>
+      <a class="btn btn-ghost btn-sm" href="#today">Today's goals</a>
+    </nav>
+  </header>
+
+  <main>
+  <section class="hero" aria-labelledby="h1" style="max-width:none;position:relative">
+    <div class="kicker">Seconds left today</div>
+    <div class="clock" role="timer" aria-live="off">
+      <div class="secs" id="secs">86,400</div>
+      <div class="label">of <span id="dayTotal">86,400</span> seconds</div>
+      <div class="hms">
+        <div><b id="hh">24</b><small>Hours</small></div>
+        <div><b id="mm">00</b><small>Min</small></div>
+        <div><b id="ss">00</b><small>Sec</small></div>
+      </div>
+      <div class="daybar"><i id="dayFill"></i></div>
+      <div class="dayline" id="dayLine">Day 1 of 365</div>
+    </div>
+    <h1 id="h1">86,400 seconds. Make them count.</h1>
+    <p class="sub">The clock resets at midnight. Your goals shouldn't wait.</p>
+    <div class="cta">
+      <a class="btn btn-sun" href="#today">Set today's 3 goals</a>
+      <button class="btn btn-ghost" id="installHero" type="button">Install the free app</button>
+    </div>
+    <a class="scroll" href="#today">Own your day ↓</a>
+  </section>
+
+  <div class="panel">
+  <section id="today" aria-labelledby="t2">
+    <h2 id="t2">Own My Day</h2>
+    <p class="lead">Pick the three things that would make today a win. Check them off before the clock hits zero.</p>
+    <div class="grid2">
+      <div class="card">
+        <div class="daylabel">
+          <div><div class="tag" id="viewTag">Today</div><h3 id="viewDate">—</h3></div>
+          <button class="btn btn-line btn-sm" id="backToday" type="button" hidden>Back to today</button>
+        </div>
+        <ol class="goals" id="goals"></ol>
+        <div class="owned" id="owned"></div>
+        <p class="muted">Saved on this device only. Nothing is sent anywhere.</p>
+      </div>
+      <div class="card">
+        <h3>Your streak</h3>
+        <p class="muted">Days in a row with all 3 goals done.</p>
+        <div class="stats">
+          <div class="stat"><b id="streak">0</b><span>Day streak</span></div>
+          <div class="stat"><b id="wonYear">0</b><span>Days owned this year</span></div>
+          <div class="stat"><b id="leftYear">0</b><span>Days left this year</span></div>
+          <div class="stat"><b id="secsYear">0</b><span>Seconds left this year</span></div>
+        </div>
+        <div class="install" id="installBox">
+          <h3>Put it on your home screen</h3>
+          <p id="installMsg">Install 86400365 as an app. It opens full screen and works offline.</p>
+          <button class="btn btn-sun btn-sm" id="installBtn" type="button">Install app</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="year" aria-labelledby="y2">
+    <div class="yearhead">
+      <div>
+        <h2 id="y2"><span id="yearNum">2026</span> at a glance</h2>
+        <p class="lead" id="yearLead">—</p>
+      </div>
+    </div>
+    <div class="yearbar"><i id="yearFill"></i></div>
+    <div class="legend">
+      <span><i style="background:#f6c9a4"></i>Gone</span>
+      <span><i style="background:linear-gradient(135deg,#ffcf4a,#ff6f61)"></i>Today</span>
+      <span><i style="background:#fff;border:1px solid #d9c9b6"></i>Still ahead</span>
+      <span><i style="background:#1aa86b;border-radius:50%"></i>Day owned</span>
+      <span><i style="background:#5aa9ff;border-radius:50%"></i>Planned</span>
+    </div>
+    <p class="muted" style="margin-top:8px">Tap any day to review it or plan ahead.</p>
+    <div class="months" id="months"></div>
+  </section>
+
+  <section aria-labelledby="f2">
+    <h2 id="f2">Time, by the numbers</h2>
+    <div class="facts">
+      <div class="fact"><b>86,400</b><span>seconds in a day</span></div>
+      <div class="fact"><b>1,440</b><span>minutes in a day</span></div>
+      <div class="fact"><b>604,800</b><span>seconds in a week</span></div>
+      <div class="fact"><b>31,536,000</b><span>seconds in a 365-day year</span></div>
+    </div>
+    <div class="faq">
+      <details><summary>How many seconds are in a day?</summary><p>86,400: 24 hours × 60 minutes × 60 seconds. Days when clocks change for daylight saving time have 82,800 or 90,000 seconds, and the countdown handles that for you.</p></details>
+      <details><summary>When does the countdown reset?</summary><p>At midnight in your own time zone. Every new day starts a fresh count.</p></details>
+      <details><summary>Where are my goals saved?</summary><p>Only in your browser, on your device. There is no account and nothing is uploaded.</p></details>
+      <details><summary>How do I install the app?</summary><p>On Chrome, Edge or Android, tap "Install app" above (or use the browser menu and choose Install). On iPhone or iPad, open this page in Safari, tap Share, then "Add to Home Screen."</p></details>
+    </div>
+  </section>
+
+  <footer>
+    <p>© <span id="cy">2026</span> 86400365.com · Headquartered in Denver, made for every time zone.</p>
+    <div class="heart"><span class="h" aria-hidden="true">❤</span><a href="https://eyetoad.com/">Need a website?</a></div>
+  </footer>
+  </div>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+'use strict';
+var store={get:function(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+var $=function(id){return document.getElementById(id)};
+var pad=function(n){return String(n).padStart(2,'0')};
+var fmt=function(n){return n.toLocaleString('en-US')};
+var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+var DOW=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function key(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function startOfDay(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
+function dayOfYear(d){return Math.round((startOfDay(d)-new Date(d.getFullYear(),0,1))/864e5)+1}
+function daysInYear(y){return (y%4===0&&y%100!==0)||y%400===0?366:365}
+function load(k){var v=store.get('omd:'+k);if(!v||!Array.isArray(v.g))v={g:[{t:'',d:false},{t:'',d:false},{t:'',d:false}]};return v}
+function isWon(v){return v.g.every(function(x){return x.t.trim()&&x.d})}
+function isPlanned(v){return v.g.some(function(x){return x.t.trim()})}
+
+/* ---------- countdown ---------- */
+var todayKey=key(new Date()), viewKey=todayKey, lastSec=-1;
+function tick(){
+  var now=new Date(), s0=startOfDay(now), s1=new Date(s0.getFullYear(),s0.getMonth(),s0.getDate()+1);
+  var total=Math.round((s1-s0)/1000), left=Math.max(0,Math.ceil((s1-now)/1000));
+  if(left!==lastSec){
+    lastSec=left;
+    var el=$('secs');el.textContent=fmt(left);el.classList.remove('tick');void el.offsetWidth;el.classList.add('tick');
+    $('dayTotal').textContent=fmt(total);
+    $('hh').textContent=pad(Math.floor(left/3600));$('mm').textContent=pad(Math.floor(left%3600/60));$('ss').textContent=pad(left%60);
+    $('dayFill').style.width=((total-left)/total*100).toFixed(2)+'%';
+    var y=now.getFullYear(),diy=daysInYear(y),doy=dayOfYear(now);
+    $('dayLine').textContent=DOW[now.getDay()]+', '+MONTHS[now.getMonth()]+' '+now.getDate()+' · Day '+doy+' of '+diy;
+    var yEnd=new Date(y+1,0,1);$('secsYear').textContent=fmt(Math.max(0,Math.ceil((yEnd-now)/1000)));
+    document.title=fmt(left)+' seconds left today | 86400365';
+    var k=key(now);
+    if(k!==todayKey){var wasToday=viewKey===todayKey;todayKey=k;if(wasToday)viewKey=k;renderAll()}
+  }
+}
+
+/* ---------- goals ---------- */
+var PH=['The one thing that matters most','Something that moves you forward','Something just for you'];
+function renderGoals(){
+  var d=new Date(viewKey+'T12:00:00'), v=load(viewKey), ul=$('goals');
+  var isToday=viewKey===todayKey, past=viewKey<todayKey;
+  $('viewTag').textContent=isToday?'Today':past?'Looking back':'Planning ahead';
+  $('viewDate').textContent=DOW[d.getDay()]+', '+MONTHS[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear();
+  $('backToday').hidden=isToday;
+  ul.innerHTML='';
+  v.g.forEach(function(g,i){
+    var li=document.createElement('li');li.className='goal'+(g.d?' done':'');
+    var n=document.createElement('span');n.className='num';n.textContent=i+1;
+    var cb=document.createElement('input');cb.type='checkbox';cb.checked=g.d;cb.setAttribute('aria-label','Mark goal '+(i+1)+' done');
+    var tx=document.createElement('input');tx.type='text';tx.value=g.t;tx.placeholder=PH[i];tx.maxLength=120;tx.setAttribute('aria-label','Goal '+(i+1));
+    tx.addEventListener('input',function(){var c=load(viewKey);c.g[i].t=tx.value;store.set('omd:'+viewKey,c);updateMeta()});
+    tx.addEventListener('keydown',function(e){if(e.key==='Enter'){var nx=ul.querySelectorAll('input[type=text]')[i+1];if(nx)nx.focus();else tx.blur()}});
+    cb.addEventListener('change',function(){
+      var c=load(viewKey);
+      if(cb.checked&&!c.g[i].t.trim()){cb.checked=false;toast('Write the goal first, then check it off.');tx.focus();return}
+      var was=isWon(c);c.g[i].d=cb.checked;store.set('omd:'+viewKey,c);li.classList.toggle('done',cb.checked);
+      if(cb.checked)burst(cb);
+      if(!was&&isWon(c)){celebrate()}
+      updateMeta();
+    });
+    li.appendChild(n);li.appendChild(cb);li.appendChild(tx);ul.appendChild(li);
+  });
+  updateMeta();
+}
+function updateMeta(){
+  var v=load(viewKey);
+  var done=v.g.filter(function(x){return x.d}).length;
+  $('owned').textContent=isWon(v)?'☀ Day owned. Nice work.':done?done+' of 3 done. Keep going.':'';
+  // streak
+  var d=new Date(),s=0;
+  if(!isWon(load(key(d))))d.setDate(d.getDate()-1);
+  for(var i=0;i<3660;i++){if(isWon(load(key(d)))){s++;d.setDate(d.getDate()-1)}else break}
+  $('streak').textContent=fmt(s);
+  // year counts
+  var now=new Date(),y=now.getFullYear(),won=0;
+  for(var dd=new Date(y,0,1);dd.getFullYear()===y;dd.setDate(dd.getDate()+1)){if(isWon(load(key(dd))))won++}
+  $('wonYear').textContent=fmt(won);
+  paintCal();
+}
+
+/* ---------- calendar ---------- */
+function renderCal(){
+  var now=new Date(),y=now.getFullYear(),diy=daysInYear(y),doy=dayOfYear(now),box=$('months');
+  $('yearNum').textContent=y;$('cy').textContent=y;
+  $('leftYear').textContent=fmt(diy-doy);
+  $('yearLead').textContent='Day '+doy+' of '+diy+'. '+(diy-doy)+' days left in '+y+' — '+Math.round(doy/diy*100)+'% of the year is gone.';
+  setTimeout(function(){$('yearFill').style.width=(doy/diy*100).toFixed(2)+'%'},150);
+  box.innerHTML='';
+  for(var m=0;m<12;m++){
+    var mon=document.createElement('div');mon.className='month';
+    var dim=new Date(y,m+1,0).getDate();
+    mon.innerHTML='<h4>'+MONTHS[m]+'<small>'+dim+' days</small></h4><div class="dow"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>';
+    var g=document.createElement('div');g.className='days';
+    var off=new Date(y,m,1).getDay();
+    for(var b=0;b<off;b++){var bl=document.createElement('span');bl.className='blank';g.appendChild(bl)}
+    for(var dd=1;dd<=dim;dd++){
+      var dt=new Date(y,m,dd),k=key(dt),btn=document.createElement('button');
+      btn.type='button';btn.className='d';btn.textContent=dd;btn.dataset.k=k;
+      btn.setAttribute('aria-label',MONTHS[m]+' '+dd);
+      btn.addEventListener('click',function(){viewKey=this.dataset.k;renderGoals();document.getElementById('today').scrollIntoView({behavior:'smooth'})});
+      g.appendChild(btn);
+    }
+    mon.appendChild(g);box.appendChild(mon);
+  }
+  paintCal();
+}
+function paintCal(){
+  var cells=document.querySelectorAll('.d');
+  for(var i=0;i<cells.length;i++){
+    var c=cells[i],k=c.dataset.k,v=load(k);
+    c.classList.toggle('past',k<todayKey);c.classList.toggle('today',k===todayKey);
+    c.classList.toggle('sel',k===viewKey&&k!==todayKey);
+    c.classList.toggle('won',isWon(v));c.classList.toggle('planned',!isWon(v)&&isPlanned(v)&&k>=todayKey);
+  }
+}
+function renderAll(){renderCal();renderGoals()}
+$('backToday').addEventListener('click',function(){viewKey=todayKey;renderGoals()});
+
+/* ---------- toast + confetti ---------- */
+var tt;function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('show')},2600)}
+var fx=$('fx'),fctx=fx.getContext('2d'),parts=[],fxOn=false;
+function sizeFx(){fx.width=innerWidth;fx.height=innerHeight}
+sizeFx();addEventListener('resize',sizeFx);
+function spawn(x,y,n,spread){var cols=['#ffcf4a','#ff6f61','#ff5c8a','#ffffff','#5aa9ff','#ffb340'];for(var i=0;i<n;i++){var a=Math.random()*Math.PI*2,v=(Math.random()*.7+.3)*spread;parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-spread*.5,r:Math.random()*4+2,c:cols[i%cols.length],l:1,rot:Math.random()*6})}if(!fxOn){fxOn=true;requestAnimationFrame(fxLoop)}}
+function burst(el){var r=el.getBoundingClientRect();spawn(r.left+r.width/2,r.top+r.height/2,18,5)}
+function celebrate(){toast('☀ Day owned! All 3 goals done.');for(var i=0;i<5;i++)setTimeout(function(){spawn(innerWidth*(.2+Math.random()*.6),innerHeight*.35,40,9)},i*160)}
+function fxLoop(){fctx.clearRect(0,0,fx.width,fx.height);parts=parts.filter(function(p){return p.l>0});parts.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.18;p.vx*=.99;p.l-=.012;p.rot+=.2;fctx.globalAlpha=Math.max(0,p.l);fctx.fillStyle=p.c;fctx.save();fctx.translate(p.x,p.y);fctx.rotate(p.rot);fctx.fillRect(-p.r,-p.r/2,p.r*2,p.r);fctx.restore()});fctx.globalAlpha=1;if(parts.length)requestAnimationFrame(fxLoop);else{fxOn=false;fctx.clearRect(0,0,fx.width,fx.height)}}
+
+/* ---------- install (PWA) ---------- */
+var deferred=null;
+var standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function installHelp(){
+  if(standalone){toast('You are already using the app.');return}
+  if(deferred){deferred.prompt();deferred.userChoice.then(function(c){if(c.outcome==='accepted'){toast('Installed. Find 86400 on your home screen.');$('installBox').hidden=true}deferred=null});return}
+  if(ios){toast('In Safari: tap Share, then "Add to Home Screen."');return}
+  toast('Open your browser menu and choose "Install app" or "Add to Home Screen."');
+}
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;$('installMsg').textContent='Ready to install. One tap and it lives on your home screen or desktop.'});
+addEventListener('appinstalled',function(){$('installBox').hidden=true;$('installHero').hidden=true});
+if(standalone){$('installBox').hidden=true;$('installHero').hidden=true}
+else if(ios){$('installMsg').textContent='On iPhone or iPad: open in Safari, tap Share, then "Add to Home Screen."'}
+$('installBtn').addEventListener('click',installHelp);$('installHero').addEventListener('click',installHelp);
+if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}
+
+/* ---------- sunrise scene ---------- */
+var cv=$('sky'),ctx=cv.getContext('2d'),W,H,DPR,clouds=[],motes=[],birds=[],ridges=[],t0=performance.now();
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function rnd(a,b){return a+Math.random()*(b-a)}
+function noise1(x,seed){var s=0,amp=1,f=1;for(var o=0;o<5;o++){s+=Math.sin(x*f*0.013+seed*o*1.7)*amp+Math.sin(x*f*0.031+seed*2.3+o)*amp*.5;amp*=.5;f*=2.03}return s}
+function buildRidges(){
+  ridges=[];var hz=H*.7;
+  var specs=[{base:hz-H*.17,amp:H*.07,seed:1.3,c1:'rgba(150,96,140,.55)',c2:'rgba(200,120,140,.35)'},
+             {base:hz-H*.1,amp:H*.06,seed:4.1,c1:'rgba(98,60,104,.8)',c2:'rgba(150,84,110,.65)'},
+             {base:hz-H*.035,amp:H*.045,seed:7.7,c1:'rgba(54,32,66,.96)',c2:'rgba(86,46,76,.92)'}];
+  specs.forEach(function(s){var pts=[];for(var x=0;x<=W+20;x+=Math.max(4,W/220)){pts.push([x,s.base-Math.abs(noise1(x,s.seed))*s.amp*.9-noise1(x*.5,s.seed+3)*s.amp*.35])}ridges.push({pts:pts,c1:s.c1,c2:s.c2,base:s.base})});
+}
+function makeCloud(){
+  var w=rnd(W*.18,W*.42),h=w*rnd(.16,.26),oc=document.createElement('canvas');oc.width=w;oc.height=h*2;var c=oc.getContext('2d');
+  for(var i=0;i<60;i++){var x=rnd(w*.06,w*.94),edge=1-Math.abs(x/w-.5)*1.6,y=h*rnd(.85,1.2),r=rnd(h*.12,h*.42)*Math.max(.35,edge);var g=c.createRadialGradient(x,y-r*.3,0,x,y,r);g.addColorStop(0,'rgba(255,236,214,.55)');g.addColorStop(.55,'rgba(255,170,160,.28)');g.addColorStop(1,'rgba(255,150,160,0)');c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}
+  // sun-lit underside
+  c.globalCompositeOperation='source-atop';var lg=c.createLinearGradient(0,0,0,h*2);lg.addColorStop(0,'rgba(255,190,210,.0)');lg.addColorStop(.6,'rgba(255,200,120,.55)');lg.addColorStop(1,'rgba(255,130,90,.6)');c.fillStyle=lg;c.fillRect(0,0,w,h*2);
+  return {img:oc,x:rnd(-w,W),y:rnd(H*.08,H*.42),v:rnd(.05,.18),w:w,h:h*2,a:rnd(.55,.95)};
+}
+function resize(){
+  DPR=Math.min(window.devicePixelRatio||1,W<700?1.25:1.6);W=innerWidth;H=Math.max(innerHeight,560);
+  cv.width=W*DPR;cv.height=H*DPR;cv.style.height=H+'px';ctx.setTransform(DPR,0,0,DPR,0,0);
+  buildRidges();clouds=[];var n=W<700?5:8;for(var i=0;i<n;i++)clouds.push(makeCloud());
+  motes=[];for(var j=0;j<(W<700?40:80);j++)motes.push({x:rnd(0,W),y:rnd(0,H*.7),r:rnd(.6,2),v:rnd(.05,.25),p:rnd(0,6.28)});
+}
+function spawnBirds(){birds=[];var n=Math.floor(rnd(3,7)),y=rnd(H*.2,H*.4),x=-40;for(var i=0;i<n;i++)birds.push({x:x-i*rnd(18,34),y:y+rnd(-18,18),s:rnd(5,9),ph:rnd(0,6)})}
+function draw(now){
+  var t=(now-t0)/1000,hz=H*.7;
+  var rise=reduce?1:Math.min(1,t/7),ease=1-Math.pow(1-rise,3);
+  var sunX=W*(W<700?.74:.8),sunR=Math.max(46,Math.min(W,H)*.075),sunY=hz+sunR-ease*(H*.27+sunR)+Math.sin(t*.25)*2;
+  // sky
+  var g=ctx.createLinearGradient(0,0,0,hz);
+  g.addColorStop(0,'#2f5fa8');g.addColorStop(.28,'#6f8fd0');g.addColorStop(.52,'#e39bb4');g.addColorStop(.74,'#ffb07a');g.addColorStop(.9,'#ffd27a');g.addColorStop(1,'#fff0b8');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,hz+2);
+  // sun glow
+  var gl=ctx.createRadialGradient(sunX,sunY,sunR*.5,sunX,sunY,Math.max(W,H)*.7);
+  gl.addColorStop(0,'rgba(255,250,220,.95)');gl.addColorStop(.08,'rgba(255,224,150,.6)');gl.addColorStop(.3,'rgba(255,170,110,.22)');gl.addColorStop(1,'rgba(255,140,120,0)');
+  ctx.fillStyle=gl;ctx.fillRect(0,0,W,hz);
+  // rays
+  if(!reduce){ctx.save();ctx.translate(sunX,sunY);ctx.globalCompositeOperation='lighter';var L=Math.max(W,H)*1.1;
+    for(var i=0;i<18;i++){var a=i/18*Math.PI*2+t*.02,wd=.035+.02*Math.sin(t*.4+i);ctx.fillStyle='rgba(255,226,170,'+(.045+.025*Math.sin(t*.6+i*1.3))+')';ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(Math.cos(a-wd)*L,Math.sin(a-wd)*L);ctx.lineTo(Math.cos(a+wd)*L,Math.sin(a+wd)*L);ctx.closePath();ctx.fill()}
+    ctx.restore();ctx.globalCompositeOperation='source-over'}
+  // sun disk
+  ctx.save();ctx.beginPath();ctx.rect(0,0,W,hz);ctx.clip();
+  var sd=ctx.createRadialGradient(sunX,sunY-sunR*.2,sunR*.1,sunX,sunY,sunR);sd.addColorStop(0,'#fffdf2');sd.addColorStop(.7,'#fff1c4');sd.addColorStop(1,'#ffd98a');
+  ctx.shadowColor='rgba(255,220,150,.9)';ctx.shadowBlur=60;ctx.fillStyle=sd;ctx.beginPath();ctx.arc(sunX,sunY,sunR,0,Math.PI*2);ctx.fill();ctx.restore();
+  // clouds
+  clouds.forEach(function(c){if(!reduce)c.x+=c.v;if(c.x>W+20){c.x=-c.w-rnd(0,200);c.y=rnd(H*.08,H*.42)}ctx.globalAlpha=c.a;ctx.drawImage(c.img,c.x,c.y,c.w,c.h)});ctx.globalAlpha=1;
+  // birds
+  if(!reduce){if(!birds.length||birds[birds.length-1].x>W+60){if(Math.random()<.004)spawnBirds()}
+    ctx.strokeStyle='rgba(60,30,60,.75)';ctx.lineWidth=1.6;ctx.lineCap='round';
+    birds.forEach(function(b){b.x+=.9;b.y+=Math.sin(t+b.ph)*.15;var f=Math.sin(t*9+b.ph)*b.s*.55;ctx.beginPath();ctx.moveTo(b.x-b.s,b.y-f);ctx.quadraticCurveTo(b.x-b.s*.4,b.y-b.s*.2,b.x,b.y);ctx.quadraticCurveTo(b.x+b.s*.4,b.y-b.s*.2,b.x+b.s,b.y-f);ctx.stroke()})}
+  // ridges (mountains) with haze
+  ridges.forEach(function(r){var rg=ctx.createLinearGradient(0,r.base-H*.15,0,hz);rg.addColorStop(0,r.c2);rg.addColorStop(1,r.c1);ctx.fillStyle=rg;ctx.beginPath();ctx.moveTo(0,hz+1);r.pts.forEach(function(p){ctx.lineTo(p[0],p[1])});ctx.lineTo(W,hz+1);ctx.closePath();ctx.fill()});
+  // lake
+  var lk=ctx.createLinearGradient(0,hz,0,H);lk.addColorStop(0,'#ffc890');lk.addColorStop(.25,'#d78aa0');lk.addColorStop(.7,'#7a6aa6');lk.addColorStop(1,'#4f5a98');
+  ctx.fillStyle=lk;ctx.fillRect(0,hz,W,H-hz);
+  // mirrored ridge silhouette
+  ctx.save();ctx.globalAlpha=.35;var near=ridges[ridges.length-1];ctx.fillStyle='#3a2448';ctx.beginPath();ctx.moveTo(0,hz);near.pts.forEach(function(p){ctx.lineTo(p[0],hz+(hz-p[1])*.6)});ctx.lineTo(W,hz);ctx.closePath();ctx.fill();ctx.restore();
+  // sun reflection streaks
+  ctx.save();ctx.globalCompositeOperation='lighter';
+  var rc=ctx.createRadialGradient(sunX,hz,0,sunX,hz+(H-hz)*.6,(H-hz)*.9);rc.addColorStop(0,'rgba(255,230,170,'+(.55*ease).toFixed(3)+')');rc.addColorStop(1,'rgba(255,200,160,0)');ctx.fillStyle=rc;ctx.fillRect(sunX-sunR*2.2,hz,sunR*4.4,H-hz);
+  for(var k=0;k<26;k++){var yy=hz+6+k*(H-hz)/26,spread=sunR*(.5+k*.07)*(.7+.3*Math.sin(t*1.3+k)),off=Math.sin(t*1.1+k*.7)*sunR*.18,al=(.28-k*.009)*ease;if(al<=0)continue;
+    ctx.fillStyle='rgba(255,240,200,'+al.toFixed(3)+')';ctx.beginPath();ctx.ellipse(sunX+off,yy,spread*(.35+.3*Math.abs(Math.sin(t*1.6+k))),1.3,0,0,6.283);ctx.fill()}
+  // shimmer lines
+  if(!reduce)for(var s=0;s<60;s++){var sx=(s*137.5+t*14*(s%3+1))%W,sy=hz+((s*53)%100)/100*(H-hz);ctx.fillStyle='rgba(255,220,200,'+(.05+.05*Math.sin(t*2+s))+')';ctx.fillRect(sx,sy,rnd(10,40),1)}
+  ctx.restore();
+  // horizon haze
+  var hzg=ctx.createLinearGradient(0,hz-30,0,hz+30);hzg.addColorStop(0,'rgba(255,220,180,0)');hzg.addColorStop(.5,'rgba(255,225,190,.45)');hzg.addColorStop(1,'rgba(255,220,180,0)');ctx.fillStyle=hzg;ctx.fillRect(0,hz-30,W,60);
+  // dust motes
+  if(!reduce){ctx.save();ctx.globalCompositeOperation='lighter';motes.forEach(function(m){m.y-=m.v;m.x+=Math.sin(t*.5+m.p)*.2;if(m.y<0){m.y=hz;m.x=rnd(0,W)}ctx.fillStyle='rgba(255,240,210,'+(.25+.25*Math.sin(t*2+m.p))+')';ctx.beginPath();ctx.arc(m.x,m.y,m.r,0,6.283);ctx.fill()});ctx.restore()}
+  // gentle vignette
+  var vg=ctx.createRadialGradient(W/2,H*.45,Math.min(W,H)*.3,W/2,H*.5,Math.max(W,H)*.85);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(40,10,40,.28)');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
+}
+var visible=true;document.addEventListener('visibilitychange',function(){visible=!document.hidden;if(visible)requestAnimationFrame(loop)});
+function loop(now){if(!visible)return;draw(now);if(!reduce)requestAnimationFrame(loop)}
+var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){resize();if(reduce)draw(performance.now())},150)});
+resize();requestAnimationFrame(loop);
+
+renderAll();tick();setInterval(tick,250);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)tick()});
+})();
+</script>
+</body>
+</html>
