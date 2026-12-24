@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>86,400 Seconds Left Today | Daily Countdown, Goals &amp; Year Calendar | 86400365</title>
-<meta name="description" content="Every day starts with 86,400 seconds. Watch today's countdown, set the 3 goals that matter, and see your whole year at a glance. Free, works offline, installs like an app.">
+<title>86,400 Seconds Left Today | Daily Countdown and Goals</title>
+<meta name="description" content="See how many of today's 86,400 seconds are left, set 3 goals that matter and view your whole year. Free, works offline and installs like an app.">
 <link rel="canonical" href="https://www.86400365.com/">
 <meta name="theme-color" content="#ff8a5c">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -96,11 +96,11 @@ h2{font-weight:900;font-size:clamp(26px,3.6vw,40px);letter-spacing:-.03em;line-h
 .goal input[type=checkbox]{appearance:none;-webkit-appearance:none;width:26px;height:26px;flex:none;border:2px solid var(--ink);border-radius:6px;cursor:pointer;display:grid;place-content:center;background:#fff}
 .goal input[type=checkbox]:checked{background:linear-gradient(135deg,var(--gold),var(--coral));border-color:var(--coral)}
 .goal input[type=checkbox]:checked::after{content:"";width:7px;height:13px;border:solid #2a1208;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
-.goal .num{font-weight:900;color:var(--coral);width:18px}
+.goal .num{font-weight:900;color:#bf3b2e;width:18px}
 .goal input[type=text]{flex:1;min-width:0;border:0;outline:0;font:600 16px var(--font);color:var(--ink);background:transparent;padding:6px 0}
 .goal.done input[type=text]{text-decoration:line-through;color:#8a7f70}
 .daylabel{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.tag{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--coral)}
+.tag{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#bf3b2e}
 .owned{margin-top:14px;font-weight:800;min-height:24px}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
 .stat{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fffdf9}
@@ -161,6 +161,8 @@ footer{text-align:center;padding:30px 20px 18px;color:var(--ink2);font-size:13px
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -267,7 +269,8 @@ footer{text-align:center;padding:30px 20px 18px;color:var(--ink2);font-size:13px
   <footer>
     <p>© <span id="cy">2026</span> 86400365.com · Headquartered in Denver, made for every time zone.</p>
     <div class="heart"><span class="h" aria-hidden="true">❤</span><a href="https://eyetoad.com/">Need a website?</a></div>
-  </footer>
+  <div class="site-util" style="padding:14px 16px;text-align:center;font-size:14px;line-height:1.6"><a style="color:inherit;text-decoration:underline;display:inline-block;padding:8px 6px" href="/privacy/">Privacy</a> &middot; <a style="color:inherit;text-decoration:underline;display:inline-block;padding:8px 6px" href="/accessibility/">Accessibility</a></div>
+</footer>
   </div>
   </main>
 </div>
